@@ -1,0 +1,11 @@
+@model StatutRendezVous
+@{
+    var (couleur, texte) = Model switch
+    {
+        StatutRendezVous.Confirme => ("bg-success", "Confirmé"),
+        StatutRendezVous.Annule => ("bg-danger", "Annulé"),
+        StatutRendezVous.Termine => ("bg-secondary", "Terminé"),
+        _ => ("bg-warning text-dark", "En attente")
+    };
+}
+<span class="badge @couleur">@texte</span>

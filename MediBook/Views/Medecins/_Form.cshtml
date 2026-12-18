@@ -1,0 +1,41 @@
+@model Medecin
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Nom" class="form-label"></label>
+        <input asp-for="Nom" class="form-control" />
+        <span asp-validation-for="Nom" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Prenom" class="form-label"></label>
+        <input asp-for="Prenom" class="form-control" />
+        <span asp-validation-for="Prenom" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Specialite" class="form-label"></label>
+        <input asp-for="Specialite" class="form-control" list="specialites" />
+        <!-- Propositions de spécialités -->
+        <datalist id="specialites">
+            <option value="Médecine générale"></option>
+            <option value="Pédiatrie"></option>
+            <option value="Cardiologie"></option>
+            <option value="Dermatologie"></option>
+            <option value="Gynécologie"></option>
+            <option value="Ophtalmologie"></option>
+            <option value="Dentiste"></option>
+        </datalist>
+        <span asp-validation-for="Specialite" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Telephone" class="form-label"></label>
+        <input asp-for="Telephone" class="form-control" />
+        <span asp-validation-for="Telephone" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <div class="form-text">Sert d'identifiant de connexion. Mot de passe par défaut : Medecin@123</div>
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+</div>

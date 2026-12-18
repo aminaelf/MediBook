@@ -1,0 +1,101 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<div class="login-zone">
+    <div class="card login-carte">
+        <div class="row g-0">
+            <!-- Partie gauche : présentation -->
+            <div class="col-md-5 login-gauche">
+                <div class="logo"><i class="bi bi-heart-pulse-fill"></i></div>
+                <h2 class="fw-bold mb-2">MediBook</h2>
+                <p class="opacity-75 mb-0">La gestion de votre cabinet médical, simple et rapide.</p>
+                <ul>
+                    <li><i class="bi bi-check-circle-fill me-2"></i> Fiches patients</li>
+                    <li><i class="bi bi-check-circle-fill me-2"></i> Prise de rendez-vous</li>
+                    <li><i class="bi bi-check-circle-fill me-2"></i> Consultations et ordonnances</li>
+                </ul>
+            </div>
+
+            <!-- Partie droite : formulaire -->
+            <div class="col-md-7 login-droite">
+                <h3 class="mb-1">Connexion</h3>
+                <p class="text-muted mb-4">Entrez vos identifiants pour accéder à votre espace.</p>
+
+                <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Email" class="form-label">Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                            <input asp-for="Input.Email" class="form-control" placeholder="exemple@medibook.ma" autocomplete="username" />
+                        </div>
+                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Password" class="form-label"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input asp-for="Input.Password" class="form-control" placeholder="••••••••" autocomplete="current-password" />
+                        </div>
+                        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input asp-for="Input.RememberMe" class="form-check-input" />
+                        <label asp-for="Input.RememberMe" class="form-check-label"></label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                        <i class="bi bi-box-arrow-in-right"></i> Se connecter
+                    </button>
+                </form>
+
+                <!-- Connexion rapide : un clic remplit l'email et le mot de passe -->
+                <div class="d-flex align-items-center my-4">
+                    <hr class="flex-grow-1" />
+                    <span class="px-3 text-muted small">Connexion rapide</span>
+                    <hr class="flex-grow-1" />
+                </div>
+                <div class="row g-2">
+                    <div class="col-4">
+                        <button type="button" class="btn btn-outline-primary w-100 py-2 connexion-rapide"
+                                data-email="admin@medibook.ma" data-mdp="Admin@123">
+                            <i class="bi bi-person-gear d-block fs-4"></i> Admin
+                        </button>
+                    </div>
+                    <div class="col-4">
+                        <button type="button" class="btn btn-outline-success w-100 py-2 connexion-rapide"
+                                data-email="karim.alaoui@medibook.ma" data-mdp="Medecin@123">
+                            <i class="bi bi-heart-pulse d-block fs-4"></i> Médecin
+                        </button>
+                    </div>
+                    <div class="col-4">
+                        <button type="button" class="btn btn-outline-secondary w-100 py-2 connexion-rapide"
+                                data-email="secretaire@medibook.ma" data-mdp="Secret@123">
+                            <i class="bi bi-person-lines-fill d-block fs-4"></i> Secrétaire
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Clic sur un bouton : on remplit le formulaire puis on l'envoie
+        document.querySelectorAll('.connexion-rapide').forEach(function (bouton) {
+            bouton.addEventListener('click', function () {
+                document.getElementById('Input_Email').value = bouton.dataset.email;
+                document.getElementById('Input_Password').value = bouton.dataset.mdp;
+                document.querySelector('.login-droite form').submit();
+            });
+        });
+    </script>
+}

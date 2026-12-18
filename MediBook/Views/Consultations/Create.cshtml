@@ -1,0 +1,50 @@
+@model Consultation
+@{
+    ViewData["Title"] = "Nouvelle consultation";
+    var rdv = (RendezVous)ViewBag.Rdv;
+}
+
+<h2 class="mb-4"><i class="bi bi-clipboard2-plus text-primary"></i> Nouvelle consultation</h2>
+
+<!-- Rappel du rendez-vous -->
+<div class="alert alert-info">
+    <strong>Patient :</strong> @rdv.Patient?.NomComplet &nbsp;|&nbsp;
+    <strong>Médecin :</strong> @rdv.Medecin?.NomComplet &nbsp;|&nbsp;
+    <strong>Date :</strong> @rdv.DateHeure.ToString("dd/MM/yyyy HH:mm") &nbsp;|&nbsp;
+    <strong>Motif :</strong> @rdv.Motif
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            <input type="hidden" asp-for="RendezVousId" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Diagnostic" class="form-label"></label>
+                <textarea asp-for="Diagnostic" class="form-control" rows="2"></textarea>
+                <span asp-validation-for="Diagnostic" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Ordonnance" class="form-label"></label>
+                <textarea asp-for="Ordonnance" class="form-control" rows="5" placeholder="Un médicament par ligne. Ex : Doliprane 1000 mg - 3 fois par jour pendant 5 jours"></textarea>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Remarques" class="form-label"></label>
+                <textarea asp-for="Remarques" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="mb-3 col-md-4">
+                <label asp-for="Prix" class="form-label"></label>
+                <input asp-for="Prix" class="form-control" />
+                <span asp-validation-for="Prix" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Enregistrer</button>
+            <a asp-controller="RendezVous" asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

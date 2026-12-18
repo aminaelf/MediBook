@@ -1,0 +1,52 @@
+@model Patient
+@{
+    ViewData["Title"] = "Fiche patient";
+}
+
+<div class="page-titre">
+    <h2 class="m-0"><i class="bi bi-person-vcard text-primary"></i> @Model.NomComplet</h2>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning"><i class="bi bi-pencil"></i> Modifier</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-bold">Informations</div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><strong>CIN :</strong> @Model.CIN</li>
+                <li class="list-group-item"><strong>Né(e) le :</strong> @Model.DateNaissance.ToString("dd/MM/yyyy")</li>
+                <li class="list-group-item"><strong>Téléphone :</strong> @Model.Telephone</li>
+                <li class="list-group-item"><strong>Email :</strong> @Model.Email</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-bold">Historique des rendez-vous</div>
+            <div class="card-body p-0">
+                <table class="table m-0">
+                    <thead class="table-light"><tr><th>Date</th><th>Médecin</th><th>Motif</th><th>Statut</th></tr></thead>
+                    <tbody>
+                        @foreach (var r in Model.RendezVous.OrderByDescending(r => r.DateHeure))
+                        {
+                            <tr>
+                                <td>@r.DateHeure.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>@r.Medecin?.NomComplet</td>
+                                <td>@r.Motif</td>
+                                <td><partial name="_StatutBadge" model="r.Statut" /></td>
+                            </tr>
+                        }
+                        @if (!Model.RendezVous.Any())
+                        {
+                            <tr><td colspan="4" class="text-center text-muted p-3">Aucun rendez-vous.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+@model Medecin
+@{
+    ViewData["Title"] = "Modifier le médecin";
+}
+
+<h2 class="mb-4"><i class="bi bi-pencil text-primary"></i> Modifier : @Model.NomComplet</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <partial name="_Form" model="Model" />
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Enregistrer</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Retour</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

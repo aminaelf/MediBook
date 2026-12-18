@@ -1,0 +1,38 @@
+@model List<Medecin>
+@{
+    ViewData["Title"] = "Médecins";
+}
+
+<div class="page-titre">
+    <h2 class="m-0"><i class="bi bi-person-badge text-primary"></i> Médecins</h2>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nouveau médecin</a>
+    }
+</div>
+
+<div class="row g-3">
+    @foreach (var m in Model)
+    {
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-person-circle text-primary"></i> @m.NomComplet</h5>
+                    <span class="badge text-bg-primary mb-2">@m.Specialite</span>
+                    <p class="mb-1 small"><i class="bi bi-telephone"></i> @m.Telephone</p>
+                    <p class="mb-0 small"><i class="bi bi-envelope"></i> @m.Email</p>
+                </div>
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="card-footer bg-white text-end">
+                        <a asp-action="Edit" asp-route-id="@m.Id" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i> Modifier</a>
+                        <form asp-action="Delete" asp-route-id="@m.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Supprimer ce medecin ?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

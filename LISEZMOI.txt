@@ -1,0 +1,74 @@
+=====================================================
+   MEDIBOOK - Gestion des rendez-vous médicaux
+   ASP.NET Core MVC + Entity Framework + SQL Server
+=====================================================
+
+-----------------------------------------------------
+1) AVANT DE COMMENCER (une seule fois)
+-----------------------------------------------------
+Dans "Visual Studio Installer", vérifiez que la charge de travail
+"Développement web et ASP.NET" est cochée.
+(Elle installe .NET et SQL Server LocalDB, la base de données.)
+
+-----------------------------------------------------
+2) LANCER LE PROJET
+-----------------------------------------------------
+1. Dézippez le dossier MediBook (pas dans OneDrive si possible).
+2. Double-cliquez sur MediBook.sln -> Visual Studio s'ouvre.
+3. Attendez quelques secondes que les packages NuGet se téléchargent
+   (il faut Internet).
+4. Appuyez sur F5 (ou le bouton vert ▶ "https").
+5. Si Visual Studio demande de faire confiance au certificat SSL -> Oui.
+6. Le site s'ouvre sur la page de connexion.
+
+La base de données "MediBookDb" est créée automatiquement
+au premier lancement, avec des médecins et des patients de test.
+
+-----------------------------------------------------
+3) COMPTES DE TEST
+-----------------------------------------------------
+  Admin      : admin@medibook.ma       /  Admin@123
+  Secrétaire : secretaire@medibook.ma  /  Secret@123
+
+L'admin peut tout faire (ajouter/supprimer des médecins, supprimer
+des patients). La secrétaire gère les patients et les rendez-vous.
+
+-----------------------------------------------------
+4) À QUOI SERT CHAQUE DOSSIER ?
+-----------------------------------------------------
+Models/       -> les classes = les tables de la base
+                 (Patient, Medecin, RendezVous, Consultation)
+Data/         -> ApplicationDbContext (lien avec la base)
+                 SeedData (données de test)
+Controllers/  -> la logique : reçoit les clics et formulaires,
+                 lit/écrit dans la base, choisit la page à afficher
+Views/        -> les pages HTML (interface), une par action
+wwwroot/css/  -> le style (site.css)
+Program.cs    -> le démarrage de l'application
+
+Le principe MVC :
+  L'utilisateur clique -> Controller -> Model (base de données)
+                       -> Controller choisit la View -> page affichée
+
+-----------------------------------------------------
+5) TESTER LA FONCTIONNALITÉ PRINCIPALE (pour la démo)
+-----------------------------------------------------
+1. Rendez-vous -> Nouveau rendez-vous -> Dr Alaoui, demain 10h00, 30 min.
+2. Refaites un 2e rendez-vous : Dr Alaoui, demain 10h15.
+   -> Message : "Ce médecin a déjà un rendez-vous sur ce créneau."
+3. Essayez un dimanche ou 20h -> refusé (horaires du cabinet).
+4. Cliquez sur l'icône "consultation" d'un rendez-vous, remplissez
+   le diagnostic et l'ordonnance -> l'ordonnance s'affiche -> Imprimer.
+
+-----------------------------------------------------
+6) PROBLÈMES FRÉQUENTS
+-----------------------------------------------------
+- Erreur de packages NuGet : clic droit sur la solution ->
+  "Restaurer les packages NuGet", puis recommencer.
+- Erreur de connexion à la base / LocalDB : vérifiez l'étape 1.
+- Vous avez modifié un Model (ajout d'une propriété) et ça plante :
+  Affichage -> Explorateur d'objets SQL Server -> (localdb)\MSSQLLocalDB
+  -> Bases de données -> clic droit sur MediBookDb -> Supprimer.
+  Relancez avec F5 : la base est recréée.
+- Les pages s'affichent sans style : il faut Internet
+  (Bootstrap est chargé en ligne).

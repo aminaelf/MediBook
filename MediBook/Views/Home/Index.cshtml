@@ -1,0 +1,136 @@
+@model List<RendezVous>
+@using System.Globalization
+@{
+    ViewData["Title"] = "Tableau de bord";
+    decimal recette = ViewBag.RecetteMois;
+    var fr = new CultureInfo("fr-FR");
+    var aujourdhui = DateTime.Today.ToString("dddd d MMMM yyyy", fr);
+}
+
+<!-- Bandeau de bienvenue -->
+<div class="bienvenue mb-4 shadow-sm">
+    <div class="small text-uppercase opacity-75">@aujourdhui</div>
+    @if (ViewBag.NomMedecin != null)
+    {
+        <h3 class="mt-1 mb-1">Bonjour @ViewBag.NomMedecin 👋</h3>
+        <p class="mb-3 opacity-75">Voici votre activité aujourd'hui.</p>
+    }
+    else
+    {
+        <h3 class="mt-1 mb-1">Bonjour 👋</h3>
+        <p class="mb-3 opacity-75">Voici l'activité du cabinet aujourd'hui.</p>
+    }
+    <a asp-controller="RendezVous" asp-action="Create" class="btn btn-light text-primary">
+        <i class="bi bi-calendar-plus"></i> Nouveau rendez-vous
+    </a>
+    <i class="bi bi-heart-pulse deco d-none d-md-block"></i>
+</div>
+
+<!-- Cartes de statistiques (cliquables) -->
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <a asp-controller="Patients" asp-action="Index" class="stat-card grad-bleu shadow-sm">
+            <div class="libelle">Patients</div>
+            <div class="valeur">@ViewBag.NbPatients</div>
+            <span class="voir">Voir la liste <i class="bi bi-arrow-right"></i></span>
+            <i class="bi bi-people-fill icone"></i>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a asp-controller="Medecins" asp-action="Index" class="stat-card grad-vert shadow-sm">
+            <div class="libelle">Médecins</div>
+            <div class="valeur">@ViewBag.NbMedecins</div>
+            <span class="voir">Voir les médecins <i class="bi bi-arrow-right"></i></span>
+            <i class="bi bi-person-badge-fill icone"></i>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a asp-controller="RendezVous" asp-action="Index" asp-route-date="@DateTime.Today.ToString("yyyy-MM-dd")" class="stat-card grad-orange shadow-sm">
+            <div class="libelle">RDV aujourd'hui</div>
+            <div class="valeur">@ViewBag.NbRdvAujourdhui</div>
+            <span class="voir">Voir le planning <i class="bi bi-arrow-right"></i></span>
+            <i class="bi bi-calendar-check-fill icone"></i>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a asp-controller="Consultations" asp-action="Index" class="stat-card grad-violet shadow-sm">
+            <div class="libelle">Recette du mois</div>
+            <div class="valeur">@recette.ToString("0") <small class="fs-6">DH</small></div>
+            <span class="voir">Voir les consultations <i class="bi bi-arrow-right"></i></span>
+            <i class="bi bi-cash-coin icone"></i>
+        </a>
+    </div>
+</div>
+
+<!-- Actions rapides -->
+<h5 class="mb-3">Actions rapides</h5>
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <a asp-controller="Patients" asp-action="Create" class="action-rapide">
+            <div class="rond bg-primary-subtle text-primary"><i class="bi bi-person-plus"></i></div>
+            <div><div class="fw-semibold">Nouveau patient</div><small>Créer une fiche</small></div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a asp-controller="RendezVous" asp-action="Create" class="action-rapide">
+            <div class="rond bg-warning-subtle text-warning"><i class="bi bi-calendar-plus"></i></div>
+            <div><div class="fw-semibold">Prendre un RDV</div><small>Réserver un créneau</small></div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a asp-controller="RendezVous" asp-action="Index" class="action-rapide">
+            <div class="rond bg-success-subtle text-success"><i class="bi bi-list-check"></i></div>
+            <div><div class="fw-semibold">Tous les RDV</div><small>Historique complet</small></div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <a asp-controller="Patients" asp-action="Index" class="action-rapide">
+            <div class="rond bg-info-subtle text-info"><i class="bi bi-search"></i></div>
+            <div><div class="fw-semibold">Rechercher</div><small>Trouver un patient</small></div>
+        </a>
+    </div>
+</div>
+
+<!-- Rendez-vous du jour -->
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-clock-history text-primary"></i> Rendez-vous du jour</span>
+        <a asp-controller="RendezVous" asp-action="Index" asp-route-date="@DateTime.Today.ToString("yyyy-MM-dd")" class="btn btn-sm btn-outline-primary">Tout voir</a>
+    </div>
+    <div class="card-body p-0">
+        @if (!Model.Any())
+        {
+            <div class="text-center text-muted p-5">
+                <i class="bi bi-calendar-x fs-1 d-block mb-2"></i>
+                Aucun rendez-vous aujourd'hui.
+            </div>
+        }
+        else
+        {
+            <table class="table table-hover">
+                <thead>
+                    <tr><th>Heure</th><th>Patient</th><th>Médecin</th><th>Motif</th><th>Statut</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td><span class="heure-rdv">@r.DateHeure.ToString("HH:mm")</span></td>
+                            <td class="fw-semibold">@r.Patient?.NomComplet</td>
+                            <td>@r.Medecin?.NomComplet</td>
+                            <td class="text-muted">@r.Motif</td>
+                            <td><partial name="_StatutBadge" model="r.Statut" /></td>
+                            <td class="text-end">
+                                @if (r.Statut == StatutRendezVous.EnAttente || r.Statut == StatutRendezVous.Confirme)
+                                {
+                                    <a asp-controller="Consultations" asp-action="Create" asp-route-rendezVousId="@r.Id"
+                                       class="btn btn-sm btn-primary"><i class="bi bi-clipboard2-plus"></i> Consulter</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>

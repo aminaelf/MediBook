@@ -1,0 +1,72 @@
+@model List<RendezVous>
+@{
+    ViewData["Title"] = "Rendez-vous";
+}
+
+<div class="page-titre">
+    <h2 class="m-0"><i class="bi bi-calendar-check text-primary"></i> Rendez-vous</h2>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-calendar-plus"></i> Nouveau rendez-vous</a>
+</div>
+
+<!-- Filtre par date -->
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="date" name="date" value="@ViewBag.Date" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary"><i class="bi bi-funnel"></i> Filtrer</button>
+        <a asp-action="Index" asp-route-date="@DateTime.Today.ToString("yyyy-MM-dd")" class="btn btn-outline-secondary">Aujourd'hui</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Tous</a>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover m-0">
+            <thead class="table-light">
+                <tr><th>Date</th><th>Heure</th><th>Patient</th><th>Médecin</th><th>Motif</th><th>Statut</th><th class="text-end">Actions</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    bool actif = r.Statut == StatutRendezVous.EnAttente || r.Statut == StatutRendezVous.Confirme;
+                    <tr>
+                        <td>@r.DateHeure.ToString("dd/MM/yyyy")</td>
+                        <td class="fw-bold">@r.DateHeure.ToString("HH:mm") - @r.DateFin.ToString("HH:mm")</td>
+                        <td>@r.Patient?.NomComplet</td>
+                        <td>@r.Medecin?.NomComplet</td>
+                        <td>@r.Motif</td>
+                        <td><partial name="_StatutBadge" model="r.Statut" /></td>
+                        <td class="text-end text-nowrap">
+                            @if (r.Statut == StatutRendezVous.EnAttente)
+                            {
+                                <form asp-action="Confirmer" asp-route-id="@r.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-success" title="Confirmer"><i class="bi bi-check-circle"></i></button>
+                                </form>
+                            }
+                            @if (actif)
+                            {
+                                <a asp-controller="Consultations" asp-action="Create" asp-route-rendezVousId="@r.Id"
+                                   class="btn btn-sm btn-outline-primary" title="Faire la consultation"><i class="bi bi-clipboard2-plus"></i></a>
+                                <a asp-action="Edit" asp-route-id="@r.Id" class="btn btn-sm btn-outline-warning" title="Modifier"><i class="bi bi-pencil"></i></a>
+                                <form asp-action="Annuler" asp-route-id="@r.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('Annuler ce rendez-vous ?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Annuler"><i class="bi bi-x-circle"></i></button>
+                                </form>
+                            }
+                            @if (r.Consultation != null)
+                            {
+                                <a asp-controller="Consultations" asp-action="Details" asp-route-id="@r.Consultation.Id"
+                                   class="btn btn-sm btn-outline-secondary" title="Voir l'ordonnance"><i class="bi bi-file-earmark-medical"></i></a>
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted p-4">Aucun rendez-vous.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

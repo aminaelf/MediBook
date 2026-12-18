@@ -1,0 +1,40 @@
+@model Consultation
+@{
+    ViewData["Title"] = "Ordonnance";
+    var rdv = Model.RendezVous!;
+}
+
+<div class="d-flex justify-content-between mb-3 no-print">
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
+    <button type="button" class="btn btn-primary" onclick="window.print()"><i class="bi bi-printer"></i> Imprimer</button>
+</div>
+
+<!-- Ordonnance imprimable -->
+<div class="card shadow ordonnance p-4">
+    <div class="d-flex justify-content-between border-bottom pb-3 mb-3">
+        <div>
+            <h4 class="text-primary m-0"><i class="bi bi-heart-pulse-fill"></i> Cabinet MediBook</h4>
+            <div class="fw-bold">@rdv.Medecin?.NomComplet</div>
+            <div class="small text-muted">@rdv.Medecin?.Specialite — Tél : @rdv.Medecin?.Telephone</div>
+        </div>
+        <div class="text-end">
+            <div>Le @rdv.DateHeure.ToString("dd/MM/yyyy")</div>
+        </div>
+    </div>
+
+    <p><strong>Patient :</strong> @rdv.Patient?.NomComplet &nbsp; <strong>CIN :</strong> @rdv.Patient?.CIN</p>
+    <p><strong>Diagnostic :</strong> @Model.Diagnostic</p>
+
+    <h5 class="text-center my-3">ORDONNANCE</h5>
+    <div class="border rounded p-3 mb-3" style="min-height: 200px; white-space: pre-line;">@Model.Ordonnance</div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Remarques))
+    {
+        <p><strong>Remarques :</strong> @Model.Remarques</p>
+    }
+
+    <div class="d-flex justify-content-between mt-4">
+        <div><strong>Montant :</strong> @Model.Prix.ToString("0.00") DH</div>
+        <div class="text-end">Signature<br /><br /><br /></div>
+    </div>
+</div>
